@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3-Tier Docker App</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        input { padding: 8px; width: 70%; }
+        button { padding: 8px 12px; cursor: pointer; }
+        ul { background: #f4f4f4; padding: 20px; border-radius: 5px; list-style-type: square; }
+    </style>
+</head>
+<body>
+    <h2>3-Tier Application UI</h2>
+    <div>
+        <input type="text" id="itemName" placeholder="Enter new item name..." />
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <h3>Items from Database:</h3>
+    <ul id="itemsList">Loading...</ul>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/items';
+
+        async function fetchItems() {
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                const list = document.getElementById('itemsList');
+                list.innerHTML = data.map(item => `<li>${item.name}</li>`).join('');
+            } catch (err) {
+                document.getElementById('itemsList').innerHTML = '<li>Error loading items from backend</li>';
+            }
+        }
+
+        async function addItem() {
+            const name = document.getElementById('itemName').value;
+            if (!name) return;
+
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+
+            document.getElementById('itemName').value = '';
+            fetchItems();
+        }
+
+        fetchItems();
+    </script>
+</body>
+</html>
