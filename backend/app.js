@@ -8,10 +8,10 @@ app.use(express.json());
 
 // Database connection using Docker Container Name as host
 const pool = new Pool({
-    user: process.env.DB_USER || 'postgres',
-    host: process.env.DB_HOST || 'db-container', 
-    database: process.env.DB_NAME || 'testdb',
-    password: process.env.DB_PASSWORD || 'secret123',
+    user: process.env.DB_USER ,
+    host: process.env.DB_HOST , 
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD,
     port: 5432,
 });
 
