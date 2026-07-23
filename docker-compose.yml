@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: db-cont
+    environment:
+      - POSTGRES_DB=testdb 
+      - POSTGRES_USER=postgres 
+      - POSTGRES_PASSWORD=secret123
+    networks:
+       - 3tier-net
+    volumes:
+       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql 
+  
+  backend:
+    build: ./backend
+    container_name: backend-cont
+    environment:
+      - DB_USER=postgres 
+      - DB_HOST=db-cont
+      - DB_NAME=testdb 
+      - DB_PASSWORD=secret123    
+    networks:
+      - 3tier-net
+    ports:
+      - 5000:5000
+    depends_on:
+      - db
+ 
+  frontend:
+    build: ./frontend
+    container_name: frontend-cont
+    networks:
+      - 3tier-net
+    ports:
+      - 3000:3000
+    depends_on:
+      - backend
+
+networks:
+  3tier-net:
+    driver: bridge
+
