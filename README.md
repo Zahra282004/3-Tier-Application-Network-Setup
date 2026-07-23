@@ -62,3 +62,7 @@ docker run -d \
 * Frontend UI: Open http:// <LOCAL_HOST> :3000 in your browser.
 * Backend API: Access endpoints directly at http:// <LOCAL_HOST> :5000/api/items.
 * Database port (5432) is not exposed to the host/internet; it remains accessible only inside three-tier network via db-cont.
+
+### Alternative:Use Docker-compose 
+* to start containers: ``` docker-compose up -d ```
+* to stop & remove containers: ``` docker-compose down -d ```
